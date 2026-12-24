@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Introducing Myself — website giới thiệu bản thân mang phong cách editorial tối giản và phá cách, xây dựng bằng HTML, CSS và JavaScript thuần." />
+  <meta name="theme-color" content="#F4F1EA" id="theme-color-meta" />
+  <title>Introducing Myself — [Tên Của Bạn]</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <!-- Typography with full Vietnamese support -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500;1,9..144,600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Modular stylesheets -->
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+
+  <!-- Apply saved theme before paint to prevent flash -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("im-theme");
+        if (saved === "darkroom" || saved === "paper") {
+          document.documentElement.setAttribute("data-theme", saved);
+          var meta = document.getElementById("theme-color-meta");
+          if (meta) meta.setAttribute("content", saved === "darkroom" ? "#111110" : "#F4F1EA");
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Bỏ qua đến nội dung chính</a>
+
+  <!-- Subtle archival paper grain overlay (pure SVG data URI, zero GPU churn) -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Custom contextual pointer (desktop fine pointer only) -->
+  <div class="custom-cursor" id="custom-cursor" aria-hidden="true">
+    <span class="custom-cursor__dot"></span>
+    <span class="custom-cursor__label" id="cursor-label"></span>
+  </div>
+
+  <!-- Fixed Minimal Masthead -->
+  <header class="masthead" id="masthead">
+    <div class="masthead__left">
+      <a href="#cover" class="brand-mark" data-cursor="TOP" aria-label="Về đầu trang">
+        <span class="brand-mark__dot" aria-hidden="true"></span>
+        <span id="brand-mark-text">IM—26</span>
+      </a>
+      <span class="masthead__divider" aria-hidden="true"></span>
+      <div class="masthead__telemetry" aria-live="polite">
+        <span class="telemetry__section" id="active-section-code">00 · COVER</span>
+        <span class="telemetry__sep" aria-hidden="true">/</span>
+        <span class="telemetry__progress" id="scroll-progress-text">00%</span>
+      </div>
+    </div>
+
+    <nav class="masthead__nav" aria-label="Điều hướng chính">
+      <a href="#about" class="masthead__link">About</a>
+      <a href="#skills" class="masthead__link">Skills</a>
+      <a href="#interests" class="masthead__link">Interests</a>
+      <a href="#journey" class="masthead__link">Journey</a>
+      <a href="#contact" class="masthead__link">Contact</a>
+    </nav>
+
+    <div class="masthead__right">
+      <button
+        type="button"
+        class="icon-pill"
+        id="theme-toggle"
+        aria-label="Chuyển đổi giao diện sáng / tối"
+        aria-pressed="false"
+        data-cursor="MODE"
+      >
+        <span class="icon-pill__swatch" aria-hidden="true"></span>
+        <span class="icon-pill__text" id="theme-toggle-label">Paper</span>
+      </button>
+
+      <button
+        type="button"
+        class="index-btn"
+        id="index-open-btn"
+        aria-expanded="false"
+        aria-controls="index-overlay"
+        data-cursor="MENU"
+      >
+        <span class="index-btn__label">Index</span>
+        <kbd class="index-btn__kbd">/</kbd>
+      </button>
+    </div>
+
+    <!-- Ultra-thin scroll progress hairline -->
+    <div class="masthead__progress-bar" aria-hidden="true">
+      <div class="masthead__progress-fill" id="scroll-progress-fill"></div>
+    </div>
+  </header>
+
+  <!-- Vertical side rail on desktop (magazine margin spine) -->
+  <aside class="side-rail" aria-label="Chỉ mục nhanh bên lề">
+    <div class="side-rail__track">
+      <a href="#cover" class="rail-dot is-active" data-rail-target="cover" aria-label="00 Cover">
+        <span class="rail-dot__code">00</span>
+      </a>
+      <a href="#about" class="rail-dot" data-rail-target="about" aria-label="01 About">
+        <span class="rail-dot__code">01</span>
+      </a>
+      <a href="#skills" class="rail-dot" data-rail-target="skills" aria-label="02 Skills">
+        <span class="rail-dot__code">02</span>
+      </a>
+      <a href="#interests" class="rail-dot" data-rail-target="interests" aria-label="03 Interests">
+        <span class="rail-dot__code">03</span>
+      </a>
+      <a href="#journey" class="rail-dot" data-rail-target="journey" aria-label="04 Journey">
+        <span class="rail-dot__code">04</span>
+      </a>
+      <a href="#contact" class="rail-dot" data-rail-target="contact" aria-label="05 Contact">
+        <span class="rail-dot__code">05</span>
+      </a>
+    </div>
+    <div class="side-rail__meta" aria-hidden="true">
+      <span id="rail-vertical-label">INTRODUCING MYSELF</span>
+    </div>
+  </aside>
+
+  <!-- Full-screen Typographic Index Overlay -->
+  <div class="index-overlay" id="index-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Mục lục website">
+    <div class="index-overlay__backdrop" data-close-index></div>
+    <div class="index-overlay__sheet">
+      <div class="index-overlay__top">
+        <div class="mono-label">
+          <span class="accent-dot" aria-hidden="true"></span>
+          DIRECTORY / MỤC LỤC NHANH
+        </div>
+        <button type="button" class="index-close-btn" id="index-close-btn" aria-label="Đóng mục lục">
+          <span>Đóng</span>
+          <kbd>ESC</kbd>
+        </button>
+      </div>
+
+      <nav class="index-overlay__list" aria-label="Các phần trong hồ sơ">
+        <a href="#cover" class="overlay-link" data-overlay-jump>
+          <span class="overlay-link__num">00</span>
+          <span class="overlay-link__title">Cover — <em>Trang mở đầu</em></span>
+          <span class="overlay-link__arrow" aria-hidden="true">↗</span>
+        </a>
+        <a href="#about" class="overlay-link" data-overlay-jump>
+          <span class="overlay-link__num">01</span>
+          <span class="overlay-link__title">About Me — <em>Hồ sơ &amp; Quan điểm</em></span>
+          <span class="overlay-link__arrow" aria-hidden="true">↗</span>
+        </a>
+        <a href="#skills" class="overlay-link" data-overlay-jump>
+          <span class="overlay-link__num">02</span>
+          <span class="overlay-link__title">My Skills — <em>Kỹ năng đang học</em></span>
+          <span class="overlay-link__arrow" aria-hidden="true">↗</span>
+        </a>
+        <a href="#interests" class="overlay-link" data-overlay-jump>
+          <span class="overlay-link__num">03</span>
+          <span class="overlay-link__title">My Interests — <em>Sở thích &amp; Tò mò</em></span>
+          <span class="overlay-link__arrow" aria-hidden="true">↗</span>
+        </a>
+        <a href="#journey" class="overlay-link" data-overlay-jump>
+          <span class="overlay-link__num">04</span>
+          <span class="overlay-link__title">My Journey — <em>Cột mốc &amp; Định hướng</em></span>
+          <span class="overlay-link__arrow" aria-hidden="true">↗</span>
+        </a>
+        <a href="#contact" class="overlay-link" data-overlay-jump>
+          <span class="overlay-link__num">05</span>
+          <span class="overlay-link__title">Contact — <em>Mở kết nối</em></span>
+          <span class="overlay-link__arrow" aria-hidden="true">↗</span>
+        </a>
+      </nav>
+
+      <div class="index-overlay__bottom">
+        <p class="overlay-tip">
+          Mọi thông tin cá nhân placeholder được tập trung tại <code>js/profile-data.js</code> để bạn chỉnh sửa nhanh.
+        </p>
+        <div class="overlay-shortcuts mono-label">
+          <span>PHÍM TẮT: <strong>/</strong> MỤC LỤC</span>
+          <span><strong>T</strong> ĐỔI MÀU</span>
+          <span><strong>ESC</strong> ĐÓNG</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main id="main-content" class="page-shell">
+
+    <!-- 00 / COVER -->
+    <section id="cover" class="section cover-section" data-section-code="00 · COVER" aria-label="Trang mở đầu">
+      <div class="crosshair crosshair--tl" aria-hidden="true">+</div>
+      <div class="crosshair crosshair--tr" aria-hidden="true">+</div>
+
+      <div class="cover__meta-bar reveal">
+        <span class="mono-label" id="cover-edition">HỒ SƠ CÁ NHÂN / TỰ GIỚI THIỆU</span>
+        <span class="mono-label" id="cover-updated">CẬP NHẬT: [THÁNG / NĂM]</span>
+        <span class="mono-label cover__clock">
+          <span id="cover-timezone">VN · GMT+7</span>
+          <strong id="live-clock">--:--:--</strong>
+        </span>
+      </div>
+
+      <div class="cover__grid">
+        <div class="cover__main">
+          <p class="cover__eyebrow mono-label reveal" id="cover-eyebrow">
+            ẤN BẢN SỐ 01 — ĐANG TRONG QUÁ TRÌNH HOÀN THIỆN
+          </p>
+
+          <h1 class="cover__statement reveal" id="cover-statement">
+            <!-- Hydrated by renderer.js -->
+          </h1>
+
+          <div class="cover__identity reveal">
+            <div class="identity-tag">
+              <span class="mono-label">TÔI LÀ</span>
+              <p class="identity-tag__name" id="cover-name">[Tên Của Bạn]</p>
+            </div>
+            <p class="cover__tagline" id="cover-tagline">
+              [Một dòng mô tả ngắn về bản thân...]
+            </p>
+          </div>
+
+          <div class="cover__actions reveal">
+            <a href="#about" class="btn-primary magnetic" data-cursor="GO">
+              <span id="cover-cta-label">Khám phá hồ sơ</span>
+              <span class="btn-primary__icon" aria-hidden="true">↓</span>
+            </a>
+            <a href="#contact" class="btn-ghost magnetic" id="cover-secondary-cta" data-cursor="SAY HI">
+              <span>Mở kết nối</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="cover__status-row reveal" id="cover-status-row">
+            <!-- Hydrated by renderer.js -->
+          </div>
+        </div>
+
+        <div class="cover__specimen-wrap reveal">
+          <figure class="specimen-frame" id="portrait-tilt" data-cursor="FRAME">
+            <div class="specimen-frame__header mono-label">
+              <span id="portrait-caption-left">CHÂN DUNG [CHÈN ẢNH]</span>
+              <span id="portrait-caption-right">SPECIMEN / 01</span>
+            </div>
+            <div class="specimen-frame__body" id="portrait-container">
+              <!-- Image or geometric monogram hydrated by renderer.js -->
+            </div>
+            <div class="specimen-frame__footer mono-label">
+              <span>ĐỊNH DẠNG: PORTRAIT 4:5</span>
+              <span class="specimen-frame__coords">21.0°N / 105.8°E</span>
+            </div>
+            <div class="specimen-sticker" aria-hidden="true">
+              <span>SELF</span>
+              <strong>EDITION</strong>
+            </div>
+          </figure>
+        </div>
+      </div>
+
+      <!-- Subtle scroll-scrubbed typographic ribbon -->
+      <div class="cover__ticker-wrap" aria-hidden="true">
+        <div class="cover__ticker" id="scroll-ticker">
+          <span>INTRODUCING MYSELF</span>
+          <span class="ticker-sep">✦</span>
+          <span>EXPERIMENT &amp; CRAFT</span>
+          <span class="ticker-sep">✦</span>
+          <span>LEARNING IN PUBLIC</span>
+          <span class="ticker-sep">✦</span>
+          <span>PERSONAL ARCHIVE</span>
+          <span class="ticker-sep">✦</span>
+          <span>INTRODUCING MYSELF</span>
+          <span class="ticker-sep">✦</span>
+          <span>EXPERIMENT &amp; CRAFT</span>
+        </div>
+      </div>
+
+      <div class="cover__chapter-strip" aria-label="Xem nhanh các phần">
+        <a href="#about" class="chapter-pill"><span>01</span> About</a>
+        <a href="#skills" class="chapter-pill"><span>02</span> Skills</a>
+        <a href="#interests" class="chapter-pill"><span>03</span> Interests</a>
+        <a href="#journey" class="chapter-pill"><span>04</span> Journey</a>
+        <a href="#contact" class="chapter-pill"><span>05</span> Contact</a>
+      </div>
+    </section>
+
+    <!-- 01 / ABOUT ME -->
+    <section id="about" class="section about-section" data-section-code="01 · ABOUT" aria-labelledby="about-heading">
+      <div class="watermark-num" aria-hidden="true">01</div>
+      <div class="crosshair crosshair--tl" aria-hidden="true">+</div>
+      <div class="crosshair crosshair--tr" aria-hidden="true">+</div>
+
+      <div class="section-header reveal">
+        <div class="mono-label section-kicker">
+          <span class="accent-dot" aria-hidden="true"></span>
+          <span id="about-kicker">01 / ABOUT ME</span>
+        </div>
+        <h2 class="section-title" id="about-heading">Một vài dòng thật về người đứng sau trang web này.</h2>
+      </div>
+
+      <div class="about__grid">
+        <!-- Sticky personal ledger -->
+        <aside class="about__ledger reveal" aria-label="Bảng thông tin cá nhân nhanh">
+          <div class="ledger-card">
+            <div class="ledger-card__head mono-label">
+              <span>SPEC SHEET</span>
+              <span>FILE / 01-A</span>
+            </div>
+            <dl class="ledger-list" id="about-spec-list">
+              <!-- Hydrated by renderer.js -->
+            </dl>
+            <div class="ledger-card__foot mono-label">
+              <span>CHỈNH SỬA TẠI:</span>
+              <code>js/profile-data.js</code>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Flowing bio + education + interactive manifesto -->
+        <div class="about__narrative">
+          <div class="about__bio reveal" id="about-bio-container">
+            <!-- Hydrated by renderer.js -->
+          </div>
+
+          <div class="margin-note reveal" id="about-education-box">
+            <div class="margin-note__tag mono-label">GHI CHÚ / HỌC TẬP</div>
+            <h3 class="margin-note__title" id="about-edu-title">Quá trình học tập</h3>
+            <p class="margin-note__text" id="about-edu-text"></p>
+          </div>
+
+          <div class="manifesto-box reveal">
+            <div class="manifesto-box__top">
+              <span class="mono-label">QUAN ĐIỂM CÁ NHÂN / MANIFESTO</span>
+              <div class="manifesto-tabs" role="tablist" aria-label="Chọn góc nhìn cá nhân" id="manifesto-tabs">
+                <!-- Hydrated by renderer.js -->
+              </div>
+            </div>
+            <div class="manifesto-stage" role="tabpanel" id="manifesto-panel" aria-live="polite">
+              <span class="manifesto-mark" aria-hidden="true">“</span>
+              <blockquote class="manifesto-quote" id="manifesto-quote"></blockquote>
+              <p class="manifesto-note mono-label" id="manifesto-note"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / MY SKILLS -->
+    <section id="skills" class="section skills-section" data-section-code="02 · SKILLS" aria-labelledby="skills-heading">
+      <div class="watermark-num watermark-num--right" aria-hidden="true">02</div>
+      <div class="crosshair crosshair--tl" aria-hidden="true">+</div>
+      <div class="crosshair crosshair--tr" aria-hidden="true">+</div>
+
+      <div class="section-header section-header--split reveal">
+        <div>
+          <div class="mono-label section-kicker">
+            <span class="accent-dot" aria-hidden="true"></span>
+            <span id="skills-kicker">02 / MY SKILLS</span>
+          </div>
+          <h2 class="section-title" id="skills-heading">Bản đồ những kỹ năng đang học.</h2>
+        </div>
+        <p class="section-intro" id="skills-intro"></p>
+      </div>
+
+      <!-- Controls bar: filter categories + view mode toggle -->
+      <div class="skills__controls reveal">
+        <div class="filter-group" role="group" aria-label="Lọc theo nhóm kỹ năng" id="skills-filter-group">
+          <!-- Hydrated by renderer.js -->
+        </div>
+
+        <div class="view-switch" role="group" aria-label="Chọn kiểu hiển thị kỹ năng">
+          <button type="button" class="view-switch__btn is-active" data-skill-view="matrix" aria-pressed="true">
+            Ma trận
+          </button>
+          <button type="button" class="view-switch__btn" data-skill-view="orbital" aria-pressed="false">
+            Bản đồ quỹ đạo
+          </button>
+        </div>
+      </div>
+
+      <!-- Legend -->
+      <div class="skills__legend mono-label reveal">
+        <span class="legend-item"><span class="pip-mini pip-mini--4"></span> Đang thực hành tốt cơ bản</span>
+        <span class="legend-item"><span class="pip-mini pip-mini--3"></span> Đang thực hành đều</span>
+        <span class="legend-item"><span class="pip-mini pip-mini--2"></span> Đang làm quen</span>
+        <span class="legend-item"><span class="pip-mini pip-mini--1"></span> Sắp tìm hiểu (Roadmap)</span>
+      </div>
+
+      <!-- View A: Specimen Matrix -->
+      <div class="skills-view is-active" id="skills-matrix-view">
+        <div class="skills-matrix" id="skills-matrix-grid">
+          <!-- Hydrated by renderer.js -->
+        </div>
+      </div>
+
+      <!-- View B: Interactive Orbital SVG Constellation -->
+      <div class="skills-view" id="skills-orbital-view" hidden>
+        <div class="orbital-layout">
+          <div class="orbital-canvas-wrap">
+            <svg
+              id="orbital-svg"
+              class="orbital-svg"
+              viewBox="0 0 760 660"
+              role="img"
+              aria-label="Bản đồ quỹ đạo kỹ năng đang học"
+            >
+              <!-- Generated cleanly by renderer.js -->
+            </svg>
+          </div>
+          <aside class="orbital-inspector" id="orbital-inspector" aria-live="polite">
+            <div class="mono-label orbital-inspector__head">
+              <span>INSPECTOR</span>
+              <span id="inspector-stage">—</span>
+            </div>
+            <h3 class="orbital-inspector__title" id="inspector-title">Chọn một nút trên bản đồ</h3>
+            <p class="orbital-inspector__cat mono-label" id="inspector-category">HOVER HOẶC CLICK ĐỂ XEM CHI TIẾT</p>
+            <div class="orbital-inspector__pips" id="inspector-pips" aria-hidden="true"></div>
+            <p class="orbital-inspector__desc" id="inspector-desc">
+              Vòng trong là kỹ năng đang thực hành đều; vòng giữa là đang làm quen; vòng ngoài cùng là những công nghệ nằm trong lộ trình tiếp theo.
+            </p>
+            <div class="orbital-inspector__focus">
+              <span class="mono-label">TRỌNG TÂM HIỆN TẠI</span>
+              <p id="inspector-focus">Không có số phần trăm phóng đại — chỉ có trạng thái học tập thật.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Live Inspector strip for Matrix clicks -->
+      <div class="skill-detail-bar reveal" id="skill-detail-bar" aria-live="polite">
+        <div class="skill-detail-bar__left">
+          <span class="mono-label accent-text" id="detail-bar-level">GỢI Ý</span>
+          <strong id="detail-bar-name">Nhấn vào bất kỳ thẻ kỹ năng nào để xem ghi chú học tập</strong>
+        </div>
+        <p class="skill-detail-bar__focus" id="detail-bar-focus">
+          Bạn có thể tự thêm/xóa kỹ năng và cập nhật level (1–4) trong <code>js/profile-data.js</code>.
+        </p>
+      </div>
+    </section>
+
+    <!-- 03 / MY INTERESTS -->
+    <section id="interests" class="section interests-section" data-section-code="03 · INTERESTS" aria-labelledby="interests-heading">
+      <div class="watermark-num" aria-hidden="true">03</div>
+      <div class="crosshair crosshair--tl" aria-hidden="true">+</div>
+      <div class="crosshair crosshair--tr" aria-hidden="true">+</div>
+
+      <div class="section-header reveal">
+        <div class="mono-label section-kicker">
+          <span class="accent-dot" aria-hidden="true"></span>
+          <span id="interests-kicker">03 / MY INTERESTS</span>
+        </div>
+        <h2 class="section-title" id="interests-heading">Những thứ giữ cho sự tò mò không bao giờ tắt.</h2>
+      </div>
+
+      <div class="interests-collage">
+        <!-- Card A: Games -->
+        <article class="interest-card interest-card--games reveal" data-cursor="PLAY">
+          <div class="interest-card__meta mono-label">
+            <span id="games-code">A / INTERACTIVE</span>
+            <span class="pixel-badge" aria-hidden="true">
+              <i></i><i></i><i></i><i></i>
+            </span>
+          </div>
+          <div class="interest-card__head">
+            <h3 class="interest-card__title" id="games-title">Games</h3>
+            <p class="interest-card__summary" id="games-summary"></p>
+          </div>
+
+          <div class="game-console">
+            <div class="game-genres" id="game-genres" role="tablist" aria-label="Thể loại game yêu thích">
+              <!-- Hydrated by renderer.js -->
+            </div>
+            <div class="game-screen" id="game-screen" role="tabpanel" aria-live="polite">
+              <div class="game-screen__scan" aria-hidden="true"></div>
+              <span class="mono-label game-screen__label">LOG / GHI CHÚ</span>
+              <p class="game-screen__text" id="game-detail-text"></p>
+            </div>
+          </div>
+
+          <div class="interest-card__foot mono-label" id="games-footnote"></div>
+        </article>
+
+        <!-- Card B: Music (Analog Vinyl Deck) -->
+        <article class="interest-card interest-card--music reveal" data-cursor="SPIN">
+          <div class="interest-card__meta mono-label">
+            <span id="music-code">B / SOUNDTRACK</span>
+            <button
+              type="button"
+              class="vinyl-toggle-btn"
+              id="vinyl-toggle-btn"
+              aria-pressed="false"
+            >
+              <span class="vinyl-toggle-dot" aria-hidden="true"></span>
+              <span id="vinyl-toggle-label">Xoay đĩa</span>
+            </button>
+          </div>
+
+          <div class="interest-card__head">
+            <h3 class="interest-card__title" id="music-title">Âm nhạc</h3>
+            <p class="interest-card__summary" id="music-summary"></p>
+          </div>
+
+          <div class="vinyl-deck" id="vinyl-deck">
+            <button type="button" class="vinyl-disc-btn" id="vinyl-disc-btn" aria-label="Bật hoặc tạm dừng hiệu ứng đĩa xoay">
+              <span class="vinyl-disc" aria-hidden="true">
+                <span class="vinyl-disc__grooves"></span>
+                <span class="vinyl-disc__label">
+                  <span class="vinyl-disc__spindle"></span>
+                  <span class="vinyl-disc__text" id="vinyl-label-code">SIDE A</span>
+                </span>
+              </span>
+            </button>
+
+            <div class="vinyl-info">
+              <div class="vinyl-eq" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <span class="mono-label vinyl-mood" id="track-mood">Tập trung · Nhịp đều</span>
+              <p class="vinyl-track-title" id="track-title">[Tên bài hát]</p>
+              <p class="vinyl-track-artist" id="track-artist">[Tên nghệ sĩ]</p>
+              <p class="vinyl-track-note" id="track-note"></p>
+            </div>
+          </div>
+
+          <div class="track-selector" id="track-selector" role="tablist" aria-label="Chọn bài hát placeholder">
+            <!-- Hydrated by renderer.js -->
+          </div>
+          <p class="music-hint mono-label">* Mô phỏng đĩa xoay thuần hình ảnh — không tự phát âm thanh làm phiền bạn.</p>
+        </article>
+
+        <!-- Card C: Technology -->
+        <article class="interest-card interest-card--tech reveal">
+          <div class="interest-card__meta mono-label">
+            <span id="tech-code">C / CURIOSITY</span>
+            <span>LOG / 04 TOPICS</span>
+          </div>
+          <div class="interest-card__head">
+            <h3 class="interest-card__title" id="tech-title">Công nghệ</h3>
+            <p class="interest-card__summary" id="tech-summary"></p>
+          </div>
+          <div class="tech-topics" id="tech-topics">
+            <!-- Hydrated by renderer.js -->
+          </div>
+        </article>
+
+        <!-- Card D: Open Personal Slot -->
+        <article class="interest-card interest-card--other reveal">
+          <div class="interest-card__meta mono-label">
+            <span id="other-code">D / OPEN SLOT</span>
+            <span>EDITABLE</span>
+          </div>
+          <div class="interest-card__head">
+            <h3 class="interest-card__title" id="other-title">[Sở thích cá nhân khác]</h3>
+            <p class="interest-card__summary" id="other-summary"></p>
+          </div>
+          <div class="other-tags" id="other-tags">
+            <!-- Hydrated by renderer.js -->
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 04 / MY JOURNEY -->
+    <section id="journey" class="section journey-section" data-section-code="04 · JOURNEY" aria-labelledby="journey-heading">
+      <div class="watermark-num watermark-num--right" aria-hidden="true">04</div>
+      <div class="crosshair crosshair--tl" aria-hidden="true">+</div>
+      <div class="crosshair crosshair--tr" aria-hidden="true">+</div>
+
+      <div class="section-header section-header--split reveal">
+        <div>
+          <div class="mono-label section-kicker">
+            <span class="accent-dot" aria-hidden="true"></span>
+            <span id="journey-kicker">04 / MY JOURNEY</span>
+          </div>
+          <h2 class="section-title" id="journey-heading">Từng cột mốc nhỏ tạo nên hướng đi hiện tại.</h2>
+        </div>
+        <p class="section-intro" id="journey-intro"></p>
+      </div>
+
+      <div class="timeline" id="timeline-root">
+        <div class="timeline__spine" aria-hidden="true">
+          <div class="timeline__spine-fill" id="timeline-spine-fill"></div>
+        </div>
+        <div class="timeline__items" id="timeline-items">
+          <!-- Hydrated by renderer.js -->
+        </div>
+      </div>
+
+      <!-- Future Horizon strip -->
+      <div class="horizon-band reveal" id="horizon-band">
+        <div class="horizon-band__label mono-label" id="horizon-label">→ ĐỊNH HƯỚNG TƯƠNG LAI</div>
+        <div class="horizon-grid" id="horizon-grid">
+          <!-- Hydrated by renderer.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 / CONTACT (Monumental Contrast Slab) -->
+    <section id="contact" class="section contact-section" data-section-code="05 · CONTACT" aria-labelledby="contact-heading">
+      <div class="contact-inner">
+        <div class="contact__top reveal">
+          <div class="mono-label section-kicker section-kicker--inv">
+            <span class="accent-dot" aria-hidden="true"></span>
+            <span id="contact-kicker">05 / CONTACT</span>
+          </div>
+
+          <h2 class="contact__headline" id="contact-heading">
+            <!-- Hydrated by renderer.js -->
+          </h2>
+
+          <p class="contact__intro" id="contact-intro"></p>
+        </div>
+
+        <div class="contact__grid">
+          <!-- Left: Direct email copy + social index -->
+          <div class="contact__channels reveal">
+            <div class="email-slab">
+              <span class="mono-label email-slab__label">EMAIL TRỰC TIẾP</span>
+              <div class="email-slab__row">
+                <span class="email-slab__address" id="contact-email-display">[email-cua-ban@example.com]</span>
+                <button type="button" class="copy-btn" id="copy-email-btn" data-cursor="COPY">
+                  <span id="copy-email-text">Sao chép</span>
+                </button>
+              </div>
+              <p class="mono-label email-slab__note" id="contact-location-note"></p>
+            </div>
+
+            <div class="social-index" id="social-index" aria-label="Liên kết mạng xã hội">
+              <!-- Hydrated by renderer.js -->
+            </div>
+          </div>
+
+          <!-- Right: Honest client-side message composer (mailto + copy) -->
+          <div class="contact__form-wrap reveal">
+            <form class="contact-form" id="contact-form" novalidate>
+              <div class="form-head mono-label">
+                <span>GỬI LỜI NHẮN</span>
+                <span>CLIENT-SIDE COMPOSER</span>
+              </div>
+
+              <div class="field">
+                <label for="sender-name" class="field__label">Tên của bạn <span aria-hidden="true">*</span></label>
+                <input
+                  type="text"
+                  id="sender-name"
+                  name="name"
+                  class="field__input"
+                  placeholder="Ví dụ: Minh Anh"
+                  autocomplete="name"
+                  required
+                />
+                <span class="field__error" id="err-name" role="alert"></span>
+              </div>
+
+              <div class="field">
+                <label for="sender-email" class="field__label">Email phản hồi <span aria-hidden="true">*</span></label>
+                <input
+                  type="email"
+                  id="sender-email"
+                  name="email"
+                  class="field__input"
+                  placeholder="ban@example.com"
+                  autocomplete="email"
+                  required
+                />
+                <span class="field__error" id="err-email" role="alert"></span>
+              </div>
+
+              <div class="field">
+                <span class="field__label">Chủ đề</span>
+                <div class="topic-chips" id="topic-chips" role="group" aria-label="Chọn chủ đề tin nhắn">
+                  <!-- Hydrated by renderer.js -->
+                </div>
+                <input type="hidden" id="sender-topic" name="topic" value="" />
+              </div>
+
+              <div class="field">
+                <label for="sender-message" class="field__label">Lời nhắn <span aria-hidden="true">*</span></label>
+                <textarea
+                  id="sender-message"
+                  name="message"
+                  rows="4"
+                  class="field__input field__textarea"
+                  placeholder="Bạn muốn trò chuyện về điều gì?"
+                  required
+                ></textarea>
+                <span class="field__error" id="err-message" role="alert"></span>
+              </div>
+
+              <button type="submit" class="btn-submit magnetic" data-cursor="SEND">
+                <span>Soạn thư gửi đi</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+
+              <p class="form-honest-note mono-label">
+                Website tĩnh không dùng backend ảo: khi gửi, form sẽ kiểm tra dữ liệu và tạo bản nháp email (mailto) + nút sao chép để bạn gửi thật ngay.
+              </p>
+            </form>
+
+            <!-- Confirmation summary panel shown after valid submit -->
+            <div class="form-result" id="form-result" hidden aria-live="polite">
+              <div class="form-result__head mono-label">
+                <span class="accent-text">✓ SẴN SÀNG GỬI</span>
+                <button type="button" class="link-reset" id="form-reset-btn">Soạn lại</button>
+              </div>
+              <h3 class="form-result__title">Bản nháp lời nhắn đã được chuẩn bị.</h3>
+              <pre class="form-result__preview" id="form-result-preview"></pre>
+              <div class="form-result__actions">
+                <a href="#" class="btn-primary" id="mailto-launch-link">
+                  <span>Mở ứng dụng Email</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <button type="button" class="btn-ghost-inv" id="copy-draft-btn">
+                  <span>Sao chép nội dung</span>
+                </button>
+              </div>
+              <p class="form-result__hint mono-label" id="mailto-placeholder-hint"></p>
+            </div>
+          </div>
+        </div>
+
+        <footer class="site-footer">
+          <div class="site-footer__left mono-label">
+            <span id="footer-copyright">© 2026 [Tên Của Bạn]</span>
+            <span aria-hidden="true">·</span>
+            <span>INTRODUCING MYSELF</span>
+            <span aria-hidden="true">·</span>
+            <span>HTML / CSS / JS THUẦN</span>
+          </div>
+
+          <div class="site-footer__right">
+            <span class="mono-label footer-kbd-hint">Nhấn <kbd>/</kbd> để mở mục lục</span>
+            <button type="button" class="back-top-btn" id="back-top-btn" data-cursor="TOP">
+              <span>Lên đầu trang</span>
+              <span aria-hidden="true">↑</span>
+            </button>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Scripts (deferred, clean separation) -->
+  <script src="js/profile-data.js" defer></script>
+  <script src="js/renderer.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
